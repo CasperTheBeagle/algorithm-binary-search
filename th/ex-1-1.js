@@ -10,6 +10,30 @@
 */
 
 // Start coding here
+function findNumberIndex(numbers, targetNumber) {
+  let left = 0;
+  let right = numbers.length - 1;
+
+  while (left <= right) {
+    // หาจุดกึ่งกลาง
+    const mid = Math.floor((left + right) / 2);
+    const midValue = numbers[mid];
+
+    if (midValue === targetNumber) {
+      return mid; // เจอแล้ว! คืนค่า index
+    }
+
+    if (midValue < targetNumber) {
+      // ค่าตรงกลาง น้อยกว่า เป้าหมาย -> ตัดฝั่งซ้ายทิ้ง (ขยับ left ไป)
+      left = mid + 1;
+    } else {
+      // ค่าตรงกลาง มากกว่า เป้าหมาย -> ตัดฝั่งขวาทิ้ง (ขยับ right ลงมา)
+      right = mid - 1;
+    }
+  }
+
+  return -1; // หาไม่เจอ
+}
 
 const sortedNumbers = [5, 12, 18, 23, 34, 45, 56, 67, 78, 89];
 console.log(findNumberIndex(sortedNumbers, 67)); // 7

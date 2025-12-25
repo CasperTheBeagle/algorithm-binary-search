@@ -10,6 +10,29 @@
 */
 
 // Start coding here
+function findTargetStudent(studentsInfo, targetStudent) {
+  let left = 0;
+  let right = studentsInfo.length - 1;
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    const midName = studentsInfo[mid].name; // เจาะจงไปที่ Property name
+
+    if (midName === targetStudent) {
+      return mid; // เจอแล้ว คืนค่า index
+    }
+
+    if (midName < targetStudent) {
+      // ชื่อตรงกลาง มาก่อน ชื่อเป้าหมาย (เช่น "Charlie" < "Ethan") -> ไปหาฝั่งขวา
+      left = mid + 1;
+    } else {
+      // ชื่อตรงกลาง มาหลัง ชื่อเป้าหมาย -> ไปหาฝั่งซ้าย
+      right = mid - 1;
+    }
+  }
+
+  return -1;
+}
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, favoriteSubject: "Math" },

@@ -13,6 +13,39 @@
 */
 
 // Start coding here
+function updateStudentScore(studentsInfo, targetStudent, addScore) {
+  let left = 0;
+  let right = studentsInfo.length - 1;
+  let foundIndex = -1; // ตัวแปรเก็บตำแหน่งที่เจอ
+
+  // เริ่มกระบวนการ Binary Search
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    const midName = studentsInfo[mid].name;
+
+    if (midName === targetStudent) {
+      foundIndex = mid; // เจอแล้ว! จำตำแหน่งไว้
+      break; // ออกจาก Loop ทันที ไม่ต้องหาต่อ
+    }
+
+    if (midName < targetStudent) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+
+  // หลังจาก Search เสร็จ มาตรวจสอบผลลัพธ์
+  if (foundIndex !== -1) {
+    // 1. ถ้าเจอ: อัปเดตคะแนน
+    studentsInfo[foundIndex].score += addScore;
+    // 2. Return ข้อความตามโจทย์
+    return `${targetStudent} score is now ${studentsInfo[foundIndex].score}`;
+  } else {
+    // ถ้าไม่เจอ
+    return `Not found ${targetStudent} on the list.`;
+  }
+}
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, score: 70 },
